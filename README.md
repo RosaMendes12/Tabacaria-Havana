@@ -29,7 +29,7 @@ Java 17 - Linguagem de
 
 Spring Data JPA - Persistência de dados
 
-MySQL - Banco de 
+MySQL - Banco de dados
 
 Lombok - Redução de código 
 
