@@ -34,7 +34,7 @@ MySQL - Banco de dados
 
 Lombok - Redução de código 
 
-Maven - Gerenciamento de 
+Maven - Gerenciamento de dependências
 
 📋 Pré-requisitos
 
