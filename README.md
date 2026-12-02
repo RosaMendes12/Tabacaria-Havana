@@ -54,7 +54,7 @@ Maven (versão 3.6 ou superior)
 
 3.Instale e inicie o MySQL
 
-Crie um banco de dados chamado tabacaria_havana:
+Crie um banco de dados chamado tabacaria_havana
 
 Execute o script DDL para criar as tabelas:
 
