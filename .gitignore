@@ -1,0 +1,20 @@
+# React e Vite
+node_modules/
+dist/
+
+# Java e Maven
+target/
+*.class
+
+# IDEs
+.idea/
+.vscode/
+*.iml
+
+# Variaveis de ambiente
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
