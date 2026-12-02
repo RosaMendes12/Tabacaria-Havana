@@ -1,6 +1,6 @@
 # Tabacaria-Havana
 
-Projeto Tabacaria Senai
+Projeto Tabacaria Senai<br>
 Um sistema completo de tabacaria com frontend React e backend Spring Boot, desenvolvido como projeto final do curso Senai.
 
 📋 Descrição
