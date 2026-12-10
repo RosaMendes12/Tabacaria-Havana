@@ -1,0 +1,185 @@
+/* ========================================
+   CADASTRO DE CLIENTES
+======================================== */
+
+.cadastro-cliente {
+  width: 100%;
+}
+
+/* Apresentação */
+
+.cadastro-cliente-intro {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+
+  margin-bottom: 24px;
+}
+
+.cadastro-cliente-icone {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 52px;
+  height: 52px;
+  flex-shrink: 0;
+
+  color: var(--primary);
+  background: var(--surface-light);
+
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+
+.cadastro-cliente-intro h3 {
+  color: var(--text);
+  font-size: 18px;
+  font-weight: 600;
+
+  margin-bottom: 5px;
+}
+
+.cadastro-cliente-intro p {
+  color: var(--text-secondary);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+/* Formulário */
+
+.cadastro-cliente-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+/* Campos */
+
+.cadastro-campo {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 0;
+}
+
+.cadastro-campo:first-child,
+.cadastro-campo:nth-child(5) {
+  grid-column: 1 / -1;
+}
+
+.cadastro-campo label {
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.cadastro-campo input {
+  width: 100%;
+  min-width: 0;
+
+  padding: 12px 14px;
+
+  background: var(--surface-light);
+  color: var(--text);
+
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+
+  font-size: 14px;
+  font-family: inherit;
+
+  outline: none;
+  transition: var(--transition);
+}
+
+.cadastro-campo input::placeholder {
+  color: var(--text-secondary);
+  opacity: 0.7;
+}
+
+.cadastro-campo input:focus {
+  border-color: var(--primary);
+
+  box-shadow:
+    0 0 0 3px rgba(201, 162, 39, 0.12);
+}
+
+/* Botões */
+
+.cadastro-cliente-acoes {
+  grid-column: 1 / -1;
+
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+
+  margin-top: 8px;
+  padding-top: 18px;
+
+  border-top: 1px solid var(--border);
+}
+
+.cadastro-btn-cancelar,
+.cadastro-btn-salvar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  padding: 12px 18px;
+
+  border-radius: var(--radius-sm);
+
+  font-size: 14px;
+  font-weight: 600;
+
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.cadastro-btn-cancelar {
+  color: var(--text-secondary);
+  background: transparent;
+
+  border: 1px solid var(--border);
+}
+
+.cadastro-btn-cancelar:hover {
+  color: var(--text);
+  background: var(--surface-light);
+}
+
+.cadastro-btn-salvar {
+  color: #0d0d0d;
+  background: var(--primary);
+
+  border: 1px solid var(--primary);
+}
+
+.cadastro-btn-salvar:hover {
+  background: var(--primary-light);
+  border-color: var(--primary-light);
+}
+
+/* Responsividade */
+
+@media (max-width: 480px) {
+  .cadastro-cliente-form {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .cadastro-cliente-intro {
+    margin-bottom: 20px;
+  }
+
+  .cadastro-cliente-acoes {
+    flex-direction: column-reverse;
+  }
+
+  .cadastro-btn-cancelar,
+  .cadastro-btn-salvar {
+    width: 100%;
+  }
+}
