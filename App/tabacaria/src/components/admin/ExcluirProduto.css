@@ -1,0 +1,150 @@
+/* =========================================
+   MODAL DE EXCLUSÃO DE PRODUTO
+========================================= */
+
+.ep-conteudo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  text-align: center;
+}
+
+/* Ícone de alerta */
+
+.ep-icone {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 68px;
+  height: 68px;
+  background: rgba(239, 68, 68, 0.12);
+  color: var(--danger);
+  border: 1px solid rgba(239, 68, 68, 0.25);
+  border-radius: 50%;
+}
+
+/* Título */
+
+.ep-conteudo h3 {
+  margin: 0;
+  color: var(--text);
+  font-size: 18px;
+  font-weight: 600;
+}
+
+/* Descrição */
+
+.ep-descricao {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+/* Informações do produto */
+
+.ep-produto {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 18px;
+  background: var(--surface-light);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+
+.ep-produto strong {
+  color: var(--text);
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+
+.ep-produto span {
+  color: var(--primary-light);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* Aviso de exclusão */
+
+.ep-aviso {
+  margin: 0;
+  color: #fca5a5;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+/* Área dos botões */
+
+.ep-acoes {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  width: 100%;
+  padding-top: 20px;
+  margin-top: 6px;
+  border-top: 1px solid var(--border);
+}
+
+.ep-btn-cancelar,
+.ep-btn-excluir {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 42px;
+  padding: 10px 14px;
+  border-radius: var(--radius-md);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+/* Botão cancelar */
+
+.ep-btn-cancelar {
+  background: transparent;
+  color: var(--text-secondary);
+  border: 1px solid var(--border);
+}
+
+.ep-btn-cancelar:hover {
+  color: var(--primary-light);
+  border-color: var(--primary);
+}
+
+/* Botão excluir */
+
+.ep-btn-excluir {
+  background: #dc2626;
+  color: #ffffff;
+  border: 1px solid #dc2626;
+}
+
+.ep-btn-excluir:hover {
+  background: #b91c1c;
+  border-color: #b91c1c;
+}
+
+/* Responsividade */
+
+@media (max-width: 480px) {
+
+  .ep-acoes {
+    flex-direction: column-reverse;
+  }
+
+  .ep-btn-cancelar,
+  .ep-btn-excluir {
+    width: 100%;
+  }
+
+  .ep-conteudo h3 {
+    font-size: 16px;
+  }
+
+}

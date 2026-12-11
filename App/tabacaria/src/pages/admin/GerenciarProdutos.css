@@ -1,0 +1,264 @@
+/* Estrutura da página */
+
+.gerenciar-produtos {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  width: 100%;
+  min-width: 0;
+}
+
+/* Apresentação */
+
+.gp-apresentacao {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.gp-apresentacao h2 {
+  color: var(--primary-light);
+  font-size: 25px;
+  font-weight: 700;
+  margin: 0 0 8px;
+}
+
+.gp-apresentacao p {
+  color: var(--text-secondary);
+  font-size: 14px;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.gp-demo {
+  color: var(--primary-light);
+  background: rgba(201, 162, 39, 0.08);
+  border: 1px solid rgba(201, 162, 39, 0.2);
+  border-radius: var(--radius-sm);
+  padding: 8px 12px;
+  font-size: 11px;
+}
+
+/* Indicadores */
+
+.gp-indicadores {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+/* Painel */
+
+.gp-painel {
+  min-width: 0;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+/* Cabeçalho do painel */
+
+.gp-painel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding: 22px;
+  border-bottom: 1px solid var(--border);
+}
+
+.gp-painel-titulo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.gp-painel-titulo > svg {
+  color: var(--primary);
+  flex-shrink: 0;
+}
+
+.gp-painel-titulo h3 {
+  color: var(--primary-light);
+  font-size: 17px;
+  font-weight: 600;
+  margin: 0 0 5px;
+}
+
+.gp-painel-titulo p {
+  color: var(--text-secondary);
+  font-size: 12px;
+  margin: 0;
+}
+
+.gp-contador {
+  color: var(--text-secondary);
+  font-size: 12px;
+}
+
+/* Container da tabela */
+
+.gp-tabela-container {
+  width: 100%;
+  overflow-x: auto;
+}
+
+/* Tabela */
+
+.gp-tabela {
+  width: 100%;
+  min-width: 650px;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.gp-tabela thead {
+  background: var(--surface-light);
+}
+
+.gp-tabela th {
+  padding: 15px 20px;
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+}
+
+.gp-tabela td {
+  padding: 18px 20px;
+  border-bottom: 1px solid var(--border);
+  color: var(--text);
+  font-size: 13px;
+  vertical-align: middle;
+}
+
+.gp-tabela tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.gp-tabela tbody tr:hover {
+  background: rgba(201, 162, 39, 0.04);
+}
+
+/* Informações do produto */
+
+.gp-produto-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.gp-produto-icone {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  background: rgba(201, 162, 39, 0.1);
+  color: var(--primary);
+  border-radius: var(--radius-md);
+}
+
+.gp-produto-info strong {
+  display: block;
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 5px;
+}
+
+.gp-produto-info span {
+  display: block;
+  color: var(--text-secondary);
+  font-size: 11px;
+}
+
+/* Descrição */
+
+.gp-tabela .gp-descricao {
+  max-width: 300px;
+  color: var(--text-secondary);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+/* Valor */
+
+.gp-tabela .gp-valor {
+  color: var(--primary-light);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* Status */
+
+.gp-status {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 10px;
+  background: rgba(201, 162, 39, 0.1);
+  color: var(--primary-light);
+  border: 1px solid rgba(201, 162, 39, 0.2);
+  border-radius: var(--radius-sm);
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+/* Estado vazio */
+
+.gp-tabela .gp-sem-registros {
+  padding: 40px 20px;
+  color: var(--text-secondary);
+  text-align: center;
+}
+
+/* Rodapé */
+
+.gp-painel-footer {
+  padding: 16px 22px;
+  border-top: 1px solid var(--border);
+  color: var(--text-secondary);
+  font-size: 12px;
+}
+
+/* Responsividade */
+
+@media (max-width: 768px) {
+  .gerenciar-produtos {
+    gap: 18px;
+  }
+
+  .gp-apresentacao h2 {
+    font-size: 21px;
+  }
+
+  .gp-painel-header {
+    padding: 16px;
+  }
+
+  .gp-tabela th,
+  .gp-tabela td {
+    padding: 14px;
+  }
+}
+
+@media (max-width: 600px) {
+  .gp-indicadores {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .gp-apresentacao p {
+    font-size: 13px;
+  }
+
+  .gp-painel-titulo h3 {
+    font-size: 15px;
+  }
+}
