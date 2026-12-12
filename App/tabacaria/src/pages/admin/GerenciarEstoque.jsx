@@ -1,4 +1,5 @@
 import { useState } from "react";
+import EntradaEstoque from "../../components/admin/EntradaEstoque";
 
 import {
   Package,
@@ -12,6 +13,7 @@ import {
   Filter,
   SlidersHorizontal,
   X,
+  PackagePlus,
 } from "lucide-react";
 
 import StatCard from "../../components/admin/StatCard";
@@ -21,7 +23,7 @@ import "./GerenciarEstoque.css";
 function GerenciarEstoque() {
   // Estado dos produtos
 
-  const [produtos] = useState(() =>
+  const [produtos, setProdutos] = useState(() =>
     produtosIniciais.map((produto) => ({
       ...produto,
       estoque: produto.estoque ?? 0,
@@ -34,6 +36,15 @@ function GerenciarEstoque() {
   const [pesquisa, setPesquisa] = useState("");
   const [filtroStatus, setFiltroStatus] = useState("todos");
   const [ordenacao, setOrdenacao] = useState("padrao");
+
+  // Estados da entrada de estoque
+  const [produtoEntrada, setProdutoEntrada] = useState(null);
+  const [formularioEntrada, setFormularioEntrada] = useState({
+    quantidade: "",
+    observacao: "",
+  });
+  const [erroEntrada, setErroEntrada] = useState("");
+  const [notificacao, setNotificacao] = useState("");
 
   // =========================================
   // INDICADORES
@@ -153,8 +164,68 @@ function GerenciarEstoque() {
     setOrdenacao("padrao");
   };
 
+  // Entrada de estoque
+  const abrirEntrada = (produto) => {
+    setProdutoEntrada(produto);
+    setFormularioEntrada({ quantidade: "", observacao: "" });
+    setErroEntrada("");
+    setNotificacao("");
+  };
+
+  const fecharEntrada = () => {
+    setProdutoEntrada(null);
+    setFormularioEntrada({ quantidade: "", observacao: "" });
+    setErroEntrada("");
+  };
+
+  const registrarEntrada = (e) => {
+    e.preventDefault();
+    setErroEntrada("");
+    if (!produtoEntrada) return;
+
+    const quantidade = Number(formularioEntrada.quantidade);
+    if (!Number.isSafeInteger(quantidade) || quantidade <= 0) {
+      setErroEntrada("Informe uma quantidade inteira maior que zero.");
+      return;
+    }
+
+    const produtoAtual = produtos.find(
+      (produto) => produto.id === produtoEntrada.id
+    );
+    if (!produtoAtual) {
+      setErroEntrada("Produto não encontrado.");
+      return;
+    }
+    if (!Number.isSafeInteger(produtoAtual.estoque + quantidade)) {
+      setErroEntrada("A quantidade ultrapassa o limite permitido.");
+      return;
+    }
+
+    setProdutos((anteriores) =>
+      anteriores.map((produto) =>
+        produto.id === produtoEntrada.id
+          ? { ...produto, estoque: produto.estoque + quantidade }
+          : produto
+      )
+    );
+    setNotificacao(
+      `Entrada de ${quantidade} unidade(s) registrada com sucesso para ${produtoAtual.nome}!`
+    );
+    fecharEntrada();
+  };
+
   return (
     <section className="gerenciar-estoque">
+      {notificacao && (
+        <div className="ge-notificacao" role="status">
+          <CircleCheck size={20} aria-hidden="true" />
+          <span>{notificacao}</span>
+          <button type="button" aria-label="Fechar notificação"
+            onClick={() => setNotificacao("")}>
+            <X size={18} aria-hidden="true" />
+          </button>
+        </div>
+      )}
 
       {/* Apresentação */}
 
@@ -487,6 +558,7 @@ function GerenciarEstoque() {
                 <th scope="col">Estoque atual</th>
                 <th scope="col">Estoque mínimo</th>
                 <th scope="col">Status</th>
+                <th scope="col">Ações</th>
               </tr>
             </thead>
 
@@ -495,7 +567,7 @@ function GerenciarEstoque() {
               {produtosOrdenados.length === 0 ? (
                 <tr>
                   <td
-                    colSpan={4}
+                    colSpan={5}
                     className="ge-sem-registros"
                   >
                     Nenhum produto encontrado.
@@ -557,6 +629,20 @@ function GerenciarEstoque() {
                         </span>
                       </td>
 
+                      <td>
+                        <div className="ge-acoes">
+                          <button
+                            type="button"
+                            className="ge-btn-entrada"
+                            onClick={() => abrirEntrada(produto)}
+                            aria-label={`Registrar entrada de ${produto.nome}`}
+                            title="Registrar entrada"
+                          >
+                            <PackagePlus size={17} aria-hidden="true" />
+                            <span>Entrada</span>
+                          </button>
+                        </div>
+                      </td>
                     </tr>
                   );
                 })
@@ -580,6 +666,15 @@ function GerenciarEstoque() {
 
       </article>
 
+      <EntradaEstoque
+        aberto={produtoEntrada !== null}
+        produto={produtoEntrada}
+        formulario={formularioEntrada}
+        setFormulario={setFormularioEntrada}
+        onClose={fecharEntrada}
+        onSubmit={registrarEntrada}
+        erro={erroEntrada}
+      />
     </section>
   );
 }
