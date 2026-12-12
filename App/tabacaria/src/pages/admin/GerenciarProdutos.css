@@ -262,3 +262,180 @@
     font-size: 15px;
   }
 }
+
+/* =========================================
+   PESQUISA E FILTROS DE ESTOQUE
+========================================= */
+
+.ge-filtros {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 18px 22px;
+  border-bottom: 1px solid #383126;
+}
+
+/* Pesquisa */
+
+.ge-pesquisa {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  min-width: 220px;
+  min-height: 44px;
+  gap: 10px;
+  padding: 0 14px;
+  background: #242424;
+  border: 1px solid #383126;
+  border-radius: 12px;
+  transition: 0.25s ease;
+}
+
+.ge-pesquisa svg {
+  color: #C9A227;
+  flex-shrink: 0;
+}
+
+.ge-pesquisa input {
+  width: 100%;
+  min-width: 0;
+  padding: 12px 0;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: #F5F5F5;
+  font-size: 13px;
+}
+
+.ge-pesquisa input::placeholder {
+  color: #A3A3A3;
+}
+
+.ge-pesquisa:focus-within {
+  border-color: #C9A227;
+}
+
+/* Filtro e ordenação */
+
+.ge-filtro-status,
+.ge-ordenacao {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 0 12px;
+  background: #242424;
+  border: 1px solid #383126;
+  border-radius: 12px;
+  transition: 0.25s ease;
+}
+
+.ge-filtro-status svg,
+.ge-ordenacao svg {
+  color: #C9A227;
+  flex-shrink: 0;
+}
+
+.ge-filtro-status select,
+.ge-ordenacao select {
+  padding: 12px 4px;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: #F5F5F5;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.ge-filtro-status select option,
+.ge-ordenacao select option {
+  background: #191919;
+  color: #F5F5F5;
+}
+
+.ge-filtro-status:focus-within,
+.ge-ordenacao:focus-within {
+  border-color: #C9A227;
+}
+
+/* Botão limpar filtros */
+
+.ge-limpar-filtros {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 14px;
+  background: transparent;
+  color: #A3A3A3;
+  border: 1px solid #383126;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: 0.25s ease;
+}
+
+.ge-limpar-filtros:hover:not(:disabled) {
+  color: #E8D5A8;
+  border-color: #C9A227;
+  background: rgba(201, 162, 39, 0.08);
+}
+
+.ge-limpar-filtros:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.ge-limpar-filtros:focus-visible {
+  outline: 2px solid #C9A227;
+  outline-offset: 2px;
+}
+
+/* =========================================
+   RESPONSIVIDADE DOS FILTROS
+========================================= */
+
+@media (max-width: 1100px) {
+  .ge-pesquisa {
+    flex-basis: 100%;
+  }
+}
+
+@media (max-width: 768px) {
+  .ge-filtros {
+    padding: 16px;
+  }
+
+  .ge-pesquisa {
+    min-width: 0;
+  }
+
+  .ge-filtro-status,
+  .ge-ordenacao {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .ge-filtro-status select,
+  .ge-ordenacao select {
+    width: 100%;
+    min-width: 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .ge-filtros {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .ge-pesquisa,
+  .ge-filtro-status,
+  .ge-ordenacao,
+  .ge-limpar-filtros {
+    width: 100%;
+  }
+}
