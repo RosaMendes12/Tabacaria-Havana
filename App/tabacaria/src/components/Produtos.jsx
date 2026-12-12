@@ -21,24 +21,53 @@ const Produtos = () => {
 
   const carregarProdutos = useCallback(async () => {
     try {
+
       const response = await axios.get(API_URL);
 
       setProdutos(response.data);
 
     } catch (error) {
+
       console.error("Erro ao buscar produtos:", error);
+
     }
   }, []);
 
   // Carregar produtos ao iniciar
 
   useEffect(() => {
-    carregarProdutos();
-  }, [carregarProdutos]);
+
+    const controller = new AbortController();
+
+    axios
+      .get(API_URL, {
+        signal: controller.signal,
+      })
+      .then((response) => {
+
+        if (!controller.signal.aborted) {
+          setProdutos(response.data);
+        }
+
+      })
+      .catch((error) => {
+
+        if (!axios.isCancel(error)) {
+          console.error("Erro ao buscar produtos:", error);
+        }
+
+      });
+
+    return () => {
+      controller.abort();
+    };
+
+  }, []);
 
   // Limpar formulário
 
   const limparForm = () => {
+
     setForm({
       id: null,
       nome: "",
@@ -46,19 +75,25 @@ const Produtos = () => {
       estoque: "",
       descricao: "",
     });
+
   };
 
   // 2. Salvar ou atualizar
 
   const handleSubmit = async (e) => {
+
     e.preventDefault();
 
     try {
 
       if (form.id) {
+
         await axios.put(`${API_URL}/${form.id}`, form);
+
       } else {
+
         await axios.post(API_URL, form);
+
       }
 
       limparForm();
@@ -100,8 +135,11 @@ const Produtos = () => {
   // 4. Preparar edição
 
   const prepararEdicao = (p) => {
+
     setForm({ ...p });
+
     window.scrollTo(0, 0);
+
   };
 
   return (

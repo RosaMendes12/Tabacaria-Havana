@@ -9,7 +9,7 @@ import Loja from "./components/Loja";
 import AdminLayout from "./pages/admin/AdminLayout";
 import Dashboard from "./pages/admin/Dashboard";
 import GerenciarProdutos from "./pages/admin/GerenciarProdutos";
-
+import GerenciarEstoque from "./pages/admin/GerenciarEstoque";
 import "./App.css";
 
 function App() {
@@ -44,11 +44,10 @@ function App() {
 
             {/* Controle de estoque */}
             <Route
-              path="estoque"
-              element={
-                <p>Controle de estoque em desenvolvimento.</p>
-              }
-            />
+      path="estoque"
+      element={<GerenciarEstoque />}     
+  />
+            
 
             {/* Redirecionamento administrativo */}
             <Route

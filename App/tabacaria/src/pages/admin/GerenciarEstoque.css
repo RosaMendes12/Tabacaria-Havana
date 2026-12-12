@@ -1,0 +1,244 @@
+.gerenciar-estoque {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  min-width: 0;
+}
+
+/* Apresentação */
+
+.ge-apresentacao {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.ge-apresentacao h2 {
+  font-size: 25px;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 8px;
+}
+
+.ge-apresentacao p {
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+.ge-demo {
+  padding: 8px 12px;
+  border: 1px solid rgba(201, 162, 39, 0.25);
+  background: rgba(201, 162, 39, 0.08);
+  color: #E8D5A8;
+  border-radius: 6px;
+  font-size: 11px;
+}
+
+/* Indicadores */
+
+.ge-indicadores {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+}
+
+/* Painel */
+
+.ge-painel {
+  background: #191919;
+  border: 1px solid #383126;
+  border-radius: 18px;
+  overflow: hidden;
+}
+
+.ge-painel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding: 22px;
+  border-bottom: 1px solid #383126;
+}
+
+.ge-painel-titulo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.ge-painel-titulo svg {
+  color: #C9A227;
+  flex-shrink: 0;
+}
+
+.ge-painel-titulo h3 {
+  font-size: 17px;
+  color: #F5F5F5;
+  margin-bottom: 5px;
+}
+
+.ge-painel-titulo p {
+  font-size: 12px;
+  color: #A3A3A3;
+}
+
+.ge-contador {
+  color: #A3A3A3;
+  font-size: 12px;
+}
+
+/* Tabela */
+
+.ge-tabela-container {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.ge-tabela {
+  width: 100%;
+  min-width: 700px;
+  border-collapse: collapse;
+}
+
+.ge-tabela th {
+  padding: 15px 20px;
+  text-align: left;
+  font-size: 12px;
+  font-weight: 500;
+  text-transform: uppercase;
+  color: #A3A3A3;
+  background: #242424;
+}
+
+.ge-tabela td {
+  padding: 18px 20px;
+  font-size: 13px;
+  color: #F5F5F5;
+  border-bottom: 1px solid #383126;
+}
+
+.ge-tabela tbody tr:hover {
+  background: rgba(201, 162, 39, 0.025);
+}
+
+/* Informações do produto */
+
+.ge-produto-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.ge-produto-icone {
+  width: 42px;
+  height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border-radius: 12px;
+  background: rgba(201, 162, 39, 0.12);
+  color: #C9A227;
+}
+
+.ge-produto-info strong {
+  display: block;
+  font-size: 13px;
+  margin-bottom: 5px;
+}
+
+.ge-produto-info span {
+  display: block;
+  font-size: 11px;
+  color: #A3A3A3;
+}
+
+/* Status */
+
+.ge-status {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.ge-status-normal {
+  background: rgba(34, 197, 94, 0.12);
+  color: #86EFAC;
+  border: 1px solid rgba(34, 197, 94, 0.25);
+}
+
+.ge-status-baixo {
+  background: rgba(245, 158, 11, 0.12);
+  color: #FBBF24;
+  border: 1px solid rgba(245, 158, 11, 0.25);
+}
+
+.ge-status-zerado {
+  background: rgba(239, 68, 68, 0.12);
+  color: #FCA5A5;
+  border: 1px solid rgba(239, 68, 68, 0.25);
+}
+
+/* Rodapé */
+
+.ge-painel-footer {
+  padding: 16px 22px;
+  color: #A3A3A3;
+  font-size: 12px;
+}
+
+.ge-tabela .ge-sem-registros {
+  padding: 40px 20px;
+  text-align: center;
+  color: #A3A3A3;
+}
+
+/* Responsividade */
+
+@media (max-width: 1200px) {
+
+  .ge-indicadores {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+}
+
+@media (max-width: 768px) {
+
+  .gerenciar-estoque {
+    gap: 18px;
+  }
+
+  .ge-apresentacao h2 {
+    font-size: 21px;
+  }
+
+  .ge-painel-header {
+    padding: 16px;
+  }
+
+  .ge-tabela th,
+  .ge-tabela td {
+    padding: 14px;
+  }
+
+  .ge-painel-footer {
+    padding: 14px 16px;
+  }
+
+}
+
+@media (max-width: 600px) {
+
+  .ge-indicadores {
+    grid-template-columns: 1fr;
+  }
+
+}
