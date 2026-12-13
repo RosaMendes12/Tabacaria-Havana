@@ -6,11 +6,16 @@ import {
 } from "react-router-dom";
 
 import Loja from "./pages/Loja";
+
 import AdminLayout from "./layouts/AdminLayout";
+
 import Dashboard from "./pages/admin/Dashboard";
 import GerenciarProdutos from "./pages/admin/GerenciarProdutos";
-import GerenciarEstoque from "./pages/admin/GerenciarEstoque";
 import GerenciarClientes from "./pages/admin/GerenciarClientes";
+import GerenciarEstoque from "./pages/admin/GerenciarEstoque";
+
+import { ROTAS } from "./routes/rotas";
+
 import "./App.css";
 
 function App() {
@@ -21,38 +26,44 @@ function App() {
         <Routes>
 
           {/* Página principal */}
-          <Route path="/" element={<Loja />} />
+          <Route
+            path={ROTAS.LOJA}
+            element={<Loja />}
+          />
 
           {/* Área administrativa */}
-          <Route path="/admin" element={<AdminLayout />}>
+          <Route
+            path={ROTAS.ADMIN}
+            element={<AdminLayout />}
+          >
 
             {/* Dashboard */}
             <Route index element={<Dashboard />} />
 
             {/* Gerenciamento de produtos */}
             <Route
-              path="produtos"
+              path={ROTAS.ADMIN_PRODUTOS}
               element={<GerenciarProdutos />}
             />
 
-           {/* Gerenciamento de clientes */}
-  <Route
-    path="clientes"
-    element={<GerenciarClientes />}
-  />
-            
+            {/* Gerenciamento de clientes */}
+            <Route
+              path={ROTAS.ADMIN_CLIENTES}
+              element={<GerenciarClientes />}
+            />
 
             {/* Controle de estoque */}
             <Route
-      path="estoque"
-      element={<GerenciarEstoque />}     
-  />
-            
+              path={ROTAS.ADMIN_ESTOQUE}
+              element={<GerenciarEstoque />}
+            />
 
             {/* Redirecionamento administrativo */}
             <Route
               path="*"
-              element={<Navigate to="/admin" replace />}
+              element={
+                <Navigate to={ROTAS.ADMIN} replace />
+              }
             />
 
           </Route>
@@ -60,7 +71,9 @@ function App() {
           {/* Redirecionamento geral */}
           <Route
             path="*"
-            element={<Navigate to="/" replace />}
+            element={
+              <Navigate to={ROTAS.LOJA} replace />
+            }
           />
 
         </Routes>
