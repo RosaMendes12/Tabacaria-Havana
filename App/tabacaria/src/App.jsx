@@ -6,7 +6,7 @@ import {
 } from "react-router-dom";
 
 import Loja from "./pages/Loja";
-import AdminLayout from "./pages/admin/AdminLayout";
+import AdminLayout from "./layouts/AdminLayout";
 import Dashboard from "./pages/admin/Dashboard";
 import GerenciarProdutos from "./pages/admin/GerenciarProdutos";
 import GerenciarEstoque from "./pages/admin/GerenciarEstoque";
