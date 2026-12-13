@@ -34,13 +34,12 @@ function App() {
               element={<GerenciarProdutos />}
             />
 
-            {/* Gerenciamento de clientes */}
-            <Route
-              path="clientes"
-              element={
-                <p>Gerenciamento de clientes em desenvolvimento.</p>
-              }
-            />
+           {/* Gerenciamento de clientes */}
+  <Route
+    path="clientes"
+    element={<GerenciarClientes />}
+  />
+            
 
             {/* Controle de estoque */}
             <Route
