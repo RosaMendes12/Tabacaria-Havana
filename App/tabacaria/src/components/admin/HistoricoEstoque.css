@@ -1,0 +1,389 @@
+/* =========================================
+   ESTRUTURA DO HISTÓRICO
+========================================= */
+
+.historico-estoque {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  min-width: 0;
+  padding-top: 28px;
+  border-top: 1px solid #383126;
+}
+
+/* =========================================
+   APRESENTAÇÃO
+========================================= */
+
+.he-apresentacao h2 {
+  margin: 0 0 8px;
+  color: #f5f5f5;
+  font-size: 25px;
+  font-weight: 600;
+}
+
+.he-apresentacao p {
+  margin: 0;
+  color: #a3a3a3;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* =========================================
+   INDICADORES
+========================================= */
+
+.he-indicadores {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+/* =========================================
+   PAINEL
+========================================= */
+
+.he-painel {
+  background: #191919;
+  border: 1px solid #383126;
+  border-radius: 18px;
+  overflow: hidden;
+}
+
+.he-painel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding: 22px;
+  border-bottom: 1px solid #383126;
+}
+
+.he-painel-titulo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.he-painel-titulo > svg {
+  color: #c9a227;
+  flex-shrink: 0;
+}
+
+.he-painel-titulo h3 {
+  margin: 0 0 5px;
+  font-size: 17px;
+  color: #f5f5f5;
+}
+
+.he-painel-titulo p {
+  margin: 0;
+  font-size: 12px;
+  color: #a3a3a3;
+}
+
+.he-contador {
+  font-size: 12px;
+  color: #a3a3a3;
+}
+
+/* =========================================
+   FILTROS
+========================================= */
+
+.he-filtros {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 18px 22px;
+  border-bottom: 1px solid #383126;
+}
+
+.he-pesquisa,
+.he-filtro-tipo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 0 14px;
+  background: #242424;
+  border: 1px solid #383126;
+  border-radius: 12px;
+}
+
+.he-pesquisa {
+  flex: 1;
+  min-width: 220px;
+}
+
+.he-pesquisa svg,
+.he-filtro-tipo svg {
+  color: #c9a227;
+  flex-shrink: 0;
+}
+
+.he-pesquisa input,
+.he-filtro-tipo select {
+  width: 100%;
+  min-width: 0;
+  padding: 12px 0;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: #f5f5f5;
+  font-size: 13px;
+}
+
+.he-filtro-tipo select {
+  cursor: pointer;
+}
+
+.he-filtro-tipo option {
+  background: #242424;
+  color: #f5f5f5;
+}
+
+.he-pesquisa:focus-within,
+.he-filtro-tipo:focus-within {
+  border-color: #c9a227;
+}
+
+.he-limpar-filtros {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 14px;
+  background: transparent;
+  border: 1px solid #383126;
+  border-radius: 12px;
+  color: #a3a3a3;
+  font-size: 12px;
+  cursor: pointer;
+  transition: 0.25s ease;
+}
+
+.he-limpar-filtros:hover:not(:disabled) {
+  color: #c9a227;
+  border-color: #c9a227;
+}
+
+.he-limpar-filtros:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.he-limpar-filtros:focus-visible {
+  outline: 2px solid #c9a227;
+  outline-offset: 2px;
+}
+
+/* =========================================
+   TABELA
+========================================= */
+
+.he-tabela-container {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.he-tabela {
+  width: 100%;
+  min-width: 1100px;
+  border-collapse: collapse;
+}
+
+.he-tabela th {
+  padding: 15px 20px;
+  background: #242424;
+  color: #a3a3a3;
+  text-align: left;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.he-tabela td {
+  padding: 18px 20px;
+  border-bottom: 1px solid #383126;
+  color: #f5f5f5;
+  font-size: 13px;
+}
+
+.he-tabela tbody tr:hover {
+  background: rgba(201, 162, 39, 0.025);
+}
+
+/* =========================================
+   DATA E PRODUTO
+========================================= */
+
+.he-data,
+.he-produto {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.he-data strong,
+.he-produto strong {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.he-data span,
+.he-produto span {
+  font-size: 11px;
+  color: #a3a3a3;
+}
+
+/* =========================================
+   TIPOS DE MOVIMENTAÇÃO
+========================================= */
+
+.he-tipo {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 10px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.he-tipo-entrada {
+  background: rgba(34, 197, 94, 0.08);
+  border: 1px solid rgba(34, 197, 94, 0.25);
+  color: #86efac;
+}
+
+.he-tipo-saida {
+  background: rgba(239, 68, 68, 0.08);
+  border: 1px solid rgba(239, 68, 68, 0.25);
+  color: #fca5a5;
+}
+
+.he-quantidade-entrada {
+  color: #86efac;
+  white-space: nowrap;
+}
+
+.he-quantidade-saida {
+  color: #fca5a5;
+  white-space: nowrap;
+}
+
+.he-tabela .he-observacao {
+  min-width: 180px;
+  max-width: 300px;
+  color: #a3a3a3;
+  font-size: 12px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+/* =========================================
+   ESTADO VAZIO
+========================================= */
+
+.he-sem-registros {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 35px 20px;
+  text-align: center;
+}
+
+.he-sem-registros svg {
+  color: #c9a227;
+  opacity: 0.7;
+}
+
+.he-sem-registros strong {
+  color: #f5f5f5;
+  font-size: 15px;
+}
+
+.he-sem-registros p {
+  margin: 0;
+  color: #a3a3a3;
+  font-size: 13px;
+}
+
+/* =========================================
+   RODAPÉ
+========================================= */
+
+.he-painel-footer {
+  padding: 16px 22px;
+  font-size: 12px;
+  color: #a3a3a3;
+}
+
+/* =========================================
+   RESPONSIVIDADE
+========================================= */
+
+@media (max-width: 1100px) {
+  .he-pesquisa {
+    flex-basis: 100%;
+  }
+}
+
+@media (max-width: 900px) {
+  .he-indicadores {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .historico-estoque {
+    gap: 18px;
+    padding-top: 22px;
+  }
+
+  .he-apresentacao h2 {
+    font-size: 21px;
+  }
+
+  .he-painel-header,
+  .he-filtros {
+    padding: 16px;
+  }
+
+  .he-pesquisa {
+    min-width: 0;
+  }
+
+  .he-filtro-tipo {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .he-tabela td {
+    padding: 14px;
+  }
+
+  .he-painel-footer {
+    padding: 14px 16px;
+  }
+}
+
+@media (max-width: 600px) {
+  .he-indicadores {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .he-filtros {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}

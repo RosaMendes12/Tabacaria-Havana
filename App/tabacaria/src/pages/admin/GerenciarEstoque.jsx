@@ -1,5 +1,7 @@
 import { useState } from "react";
 import EntradaEstoque from "../../components/admin/EntradaEstoque";
+import SaidaEstoque from "../../components/admin/SaidaEstoque";
+import HistoricoEstoque from "../../components/admin/HistoricoEstoque";
 
 import {
   Package,
@@ -14,6 +16,7 @@ import {
   SlidersHorizontal,
   X,
   PackagePlus,
+  PackageMinus,
 } from "lucide-react";
 
 import StatCard from "../../components/admin/StatCard";
@@ -45,6 +48,17 @@ function GerenciarEstoque() {
   });
   const [erroEntrada, setErroEntrada] = useState("");
   const [notificacao, setNotificacao] = useState("");
+
+  // Histórico de movimentações
+  const [movimentacoes, setMovimentacoes] = useState([]);
+
+  // Estados da saída de estoque
+  const [produtoSaida, setProdutoSaida] = useState(null);
+  const [formularioSaida, setFormularioSaida] = useState({
+    quantidade: "",
+    observacao: "",
+  });
+  const [erroSaida, setErroSaida] = useState("");
 
   // =========================================
   // INDICADORES
@@ -164,6 +178,28 @@ function GerenciarEstoque() {
     setOrdenacao("padrao");
   };
 
+  // Histórico de movimentações
+  const registrarMovimentacao = (produto, tipo, quantidade, observacao) => {
+    const estoqueAnterior = produto.estoque;
+    const estoqueAtual = tipo === "entrada"
+      ? estoqueAnterior + quantidade
+      : estoqueAnterior - quantidade;
+
+    const novaMovimentacao = {
+      id: crypto.randomUUID(),
+      produtoId: produto.id,
+      produtoNome: produto.nome,
+      tipo,
+      quantidade,
+      estoqueAnterior,
+      estoqueAtual,
+      observacao: observacao.trim(),
+      data: new Date().toISOString(),
+    };
+
+    setMovimentacoes((anteriores) => [novaMovimentacao, ...anteriores]);
+  };
+
   // Entrada de estoque
   const abrirEntrada = (produto) => {
     setProdutoEntrada(produto);
@@ -208,10 +244,73 @@ function GerenciarEstoque() {
           : produto
       )
     );
+    registrarMovimentacao(produtoAtual, "entrada", quantidade, formularioEntrada.observacao);
+
     setNotificacao(
       `Entrada de ${quantidade} unidade(s) registrada com sucesso para ${produtoAtual.nome}!`
     );
     fecharEntrada();
+  };
+
+  // Saída de estoque
+  const abrirSaida = (produto) => {
+    if (produto.estoque <= 0) return;
+    setProdutoSaida(produto);
+    setFormularioSaida({ quantidade: "", observacao: "" });
+    setErroSaida("");
+    setNotificacao("");
+  };
+
+  const fecharSaida = () => {
+    setProdutoSaida(null);
+    setFormularioSaida({ quantidade: "", observacao: "" });
+    setErroSaida("");
+  };
+
+  const registrarSaida = (e) => {
+    e.preventDefault();
+    setErroSaida("");
+    if (!produtoSaida) return;
+
+    const quantidade = Number(formularioSaida.quantidade);
+    const observacao = formularioSaida.observacao.trim();
+
+    if (!Number.isSafeInteger(quantidade) || quantidade <= 0) {
+      setErroSaida("Informe uma quantidade inteira maior que zero.");
+      return;
+    }
+
+    if (!observacao || observacao.length > 300) {
+      setErroSaida("Informe o motivo da saída com até 300 caracteres.");
+      return;
+    }
+
+    const produtoAtual = produtos.find(
+      (produto) => produto.id === produtoSaida.id
+    );
+    if (!produtoAtual) {
+      setErroSaida("Produto não encontrado.");
+      return;
+    }
+
+    if (quantidade > produtoAtual.estoque) {
+      setErroSaida("A quantidade informada é superior ao estoque disponível.");
+      return;
+    }
+
+    setProdutos((anteriores) =>
+      anteriores.map((produto) =>
+        produto.id === produtoSaida.id
+          ? { ...produto, estoque: produto.estoque - quantidade }
+          : produto
+      )
+    );
+    registrarMovimentacao(produtoAtual, "saida", quantidade, observacao);
+
+    setNotificacao(
+      `Saída de ${quantidade} unidade(s) registrada com sucesso para ${produtoAtual.nome}!`
+    );
+    fecharSaida();
   };
 
   return (
@@ -641,6 +740,17 @@ function GerenciarEstoque() {
                             <PackagePlus size={17} aria-hidden="true" />
                             <span>Entrada</span>
                           </button>
+                          <button
+                            type="button"
+                            className="ge-btn-saida"
+                            onClick={() => abrirSaida(produto)}
+                            aria-label={`Registrar saída de ${produto.nome}`}
+                            title={produto.estoque === 0 ? "Produto sem estoque" : "Registrar saída"}
+                            disabled={produto.estoque === 0}
+                          >
+                            <PackageMinus size={17} aria-hidden="true" />
+                            <span>Saída</span>
+                          </button>
                         </div>
                       </td>
                     </tr>
@@ -666,6 +776,8 @@ function GerenciarEstoque() {
 
       </article>
 
+      <HistoricoEstoque movimentacoes={movimentacoes} />
+
       <EntradaEstoque
         aberto={produtoEntrada !== null}
         produto={produtoEntrada}
@@ -674,6 +786,15 @@ function GerenciarEstoque() {
         onClose={fecharEntrada}
         onSubmit={registrarEntrada}
         erro={erroEntrada}
+      />
+      <SaidaEstoque
+        aberto={produtoSaida !== null}
+        produto={produtoSaida}
+        formulario={formularioSaida}
+        setFormulario={setFormularioSaida}
+        onClose={fecharSaida}
+        onSubmit={registrarSaida}
+        erro={erroSaida}
       />
     </section>
   );

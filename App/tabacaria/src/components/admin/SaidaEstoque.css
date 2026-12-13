@@ -1,0 +1,256 @@
+/* =========================================
+   APRESENTAÇÃO DO MODAL
+========================================= */
+
+.se-intro {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 22px;
+}
+
+.se-icone {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 54px;
+  height: 54px;
+  background: rgba(239, 68, 68, 0.12);
+  border-radius: 12px;
+  color: #fca5a5;
+}
+
+.se-intro h3 {
+  margin: 0 0 6px;
+  font-size: 18px;
+  color: #f5f5f5;
+}
+
+.se-intro p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #a3a3a3;
+}
+
+/* =========================================
+   PRODUTO SELECIONADO
+========================================= */
+
+.se-produto {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px;
+  margin-bottom: 18px;
+  background: #242424;
+  border: 1px solid #383126;
+  border-radius: 12px;
+}
+
+.se-produto svg {
+  color: #c9a227;
+  flex-shrink: 0;
+}
+
+.se-produto strong {
+  display: block;
+  font-size: 14px;
+  color: #f5f5f5;
+  margin-bottom: 5px;
+}
+
+.se-produto span {
+  display: block;
+  font-size: 11px;
+  color: #a3a3a3;
+  overflow-wrap: anywhere;
+}
+
+/* =========================================
+   RESUMO DO ESTOQUE
+========================================= */
+
+.se-resumo {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 22px;
+}
+
+.se-resumo-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px;
+  background: #242424;
+  border: 1px solid #383126;
+  border-radius: 12px;
+}
+
+.se-resumo-card span {
+  font-size: 12px;
+  color: #a3a3a3;
+}
+
+.se-resumo-card strong {
+  font-size: 23px;
+  color: #f5f5f5;
+  overflow-wrap: anywhere;
+}
+
+.se-resumo-novo {
+  background: rgba(239, 68, 68, 0.06);
+  border-color: rgba(239, 68, 68, 0.25);
+}
+
+.se-resumo-novo strong {
+  color: #fca5a5;
+}
+
+/* =========================================
+   FORMULÁRIO
+========================================= */
+
+.se-formulario {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.se-campo {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.se-campo label {
+  color: #f5f5f5;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.se-campo input,
+.se-campo textarea {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 12px 14px;
+  background: #242424;
+  color: #f5f5f5;
+  border: 1px solid #383126;
+  border-radius: 12px;
+  font-family: inherit;
+  font-size: 13px;
+  outline: none;
+  transition: 0.25s ease;
+}
+
+.se-campo input:focus,
+.se-campo textarea:focus {
+  border-color: #c9a227;
+}
+
+.se-campo textarea {
+  resize: vertical;
+  min-height: 90px;
+}
+
+.se-contador {
+  text-align: right;
+  font-size: 11px;
+  color: #a3a3a3;
+}
+
+.se-disponivel {
+  font-size: 12px;
+  color: #a3a3a3;
+}
+
+/* =========================================
+   MENSAGEM DE ERRO
+========================================= */
+
+.se-erro {
+  padding: 12px 14px;
+  background: rgba(239, 68, 68, 0.08);
+  border: 1px solid rgba(239, 68, 68, 0.25);
+  border-radius: 8px;
+  color: #fca5a5;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+/* =========================================
+   BOTÕES
+========================================= */
+
+.se-acoes {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  padding-top: 18px;
+  border-top: 1px solid #383126;
+}
+
+.se-btn-cancelar,
+.se-btn-confirmar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 12px 18px;
+  border-radius: 12px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: 0.25s ease;
+}
+
+.se-btn-cancelar {
+  background: transparent;
+  border: 1px solid #383126;
+  color: #a3a3a3;
+}
+
+.se-btn-cancelar:hover {
+  color: #f5f5f5;
+  border-color: #a3a3a3;
+}
+
+.se-btn-confirmar {
+  background: #dc2626;
+  border: 1px solid #dc2626;
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.se-btn-confirmar:hover:not(:disabled) {
+  background: #b91c1c;
+  border-color: #b91c1c;
+}
+
+.se-btn-confirmar:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* =========================================
+   RESPONSIVIDADE
+========================================= */
+
+@media (max-width: 480px) {
+  .se-resumo {
+    grid-template-columns: 1fr;
+  }
+
+  .se-acoes {
+    flex-direction: column-reverse;
+  }
+
+  .se-btn-cancelar,
+  .se-btn-confirmar {
+    width: 100%;
+  }
+}
