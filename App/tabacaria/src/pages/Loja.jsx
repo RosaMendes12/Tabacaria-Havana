@@ -1,24 +1,41 @@
+
 import { useEffect, useRef, useState } from "react";
-import Hero from "./Hero";
-import Navbar from "./Navbar";
-import ProdutoCard from "./ProdutoCard";
-import CadastroCliente from "./CadastroCliente";
-import ClientesLista from "./ClientesLista";
+
+import Hero from "../components/Hero";
+import Navbar from "../components/Navbar";
+import ProdutoCard from "../components/ProdutoCard";
+import CadastroCliente from "../components/CadastroCliente";
+import ClientesLista from "../components/ClientesLista";
+
 import produtos from "../data/produtos";
+
 import "./Loja.css";
 
 const Loja = () => {
   const [notificacao, setNotificacao] = useState("");
   const notificacaoTimer = useRef(null);
+
   const [mostraCadastro, setMostraCadastro] = useState(false);
   const [mostraClientes, setMostraClientes] = useState(false);
+
   const [cadastroForm, setCadastroForm] = useState({
-    nome: "", cpf: "", telefone: "", cep: "", endereco: "",
+    nome: "",
+    cpf: "",
+    telefone: "",
+    cep: "",
+    endereco: "",
   });
+
   const [clientes, setClientes] = useState([]);
+
   const [editClienteId, setEditClienteId] = useState(null);
+
   const [clienteEditForm, setClienteEditForm] = useState({
-    nome: "", cpf: "", telefone: "", cep: "", endereco: "",
+    nome: "",
+    cpf: "",
+    telefone: "",
+    cep: "",
+    endereco: "",
   });
 
   useEffect(() => {
@@ -27,12 +44,18 @@ const Loja = () => {
 
   const mostraNotificacao = (mensagem) => {
     setNotificacao(mensagem);
+
     clearTimeout(notificacaoTimer.current);
-    notificacaoTimer.current = setTimeout(() => setNotificacao(""), 2000);
+
+    notificacaoTimer.current = setTimeout(
+      () => setNotificacao(""),
+      2000
+    );
   };
 
   const iniciarEdicaoCliente = (cliente) => {
     setEditClienteId(cliente.id);
+
     setClienteEditForm({
       nome: cliente.nome,
       cpf: cliente.cpf,
@@ -44,52 +67,110 @@ const Loja = () => {
 
   const cancelarEdicaoCliente = () => {
     setEditClienteId(null);
-    setClienteEditForm({ nome: "", cpf: "", telefone: "", cep: "", endereco: "" });
+
+    setClienteEditForm({
+      nome: "",
+      cpf: "",
+      telefone: "",
+      cep: "",
+      endereco: "",
+    });
   };
 
   const salvarEdicaoCliente = (e) => {
     e.preventDefault();
-    const { nome, cpf, telefone, cep, endereco } = clienteEditForm;
+
+    const { nome, cpf, telefone, cep, endereco } =
+      clienteEditForm;
+
     if (!nome || !cpf || !telefone || !cep || !endereco) {
-      mostraNotificacao("Preencha todos os campos para editar o cliente");
+      mostraNotificacao(
+        "Preencha todos os campos para editar o cliente"
+      );
+
       return;
     }
+
     setClientes((prevClientes) =>
       prevClientes.map((cliente) =>
-        cliente.id === editClienteId ? { ...cliente, ...clienteEditForm } : cliente
+        cliente.id === editClienteId
+          ? { ...cliente, ...clienteEditForm }
+          : cliente
       )
     );
+
     cancelarEdicaoCliente();
+
     mostraNotificacao("Cliente atualizado com sucesso!");
   };
 
   const excluirCliente = (id) => {
-    setClientes((prevClientes) => prevClientes.filter((cliente) => cliente.id !== id));
-    if (editClienteId === id) cancelarEdicaoCliente();
+    setClientes((prevClientes) =>
+      prevClientes.filter((cliente) => cliente.id !== id)
+    );
+
+    if (editClienteId === id) {
+      cancelarEdicaoCliente();
+    }
+
     mostraNotificacao("Cliente excluído com sucesso");
   };
 
   const handleCadastroSubmit = (e) => {
     e.preventDefault();
-    const { nome, cpf, telefone, cep, endereco } = cadastroForm;
+
+    const { nome, cpf, telefone, cep, endereco } =
+      cadastroForm;
+
     if (!nome || !cpf || !telefone || !cep || !endereco) {
-      mostraNotificacao("Preencha todos os campos do cadastro");
+      mostraNotificacao(
+        "Preencha todos os campos do cadastro"
+      );
+
       return;
     }
-    setClientes((prevClientes) => [...prevClientes, { ...cadastroForm, id: Date.now() }]);
+
+    setClientes((prevClientes) => [
+      ...prevClientes,
+      {
+        ...cadastroForm,
+        id: Date.now(),
+      },
+    ]);
+
     mostraNotificacao("Cadastro realizado com sucesso!");
-    setCadastroForm({ nome: "", cpf: "", telefone: "", cep: "", endereco: "" });
+
+    setCadastroForm({
+      nome: "",
+      cpf: "",
+      telefone: "",
+      cep: "",
+      endereco: "",
+    });
+
     setMostraCadastro(false);
   };
 
   return (
     <div className="loja-container" id="inicio">
-      {notificacao && <div className="notificacao" role="status">{notificacao}</div>}
+
+      {notificacao && (
+        <div className="notificacao" role="status">
+          {notificacao}
+        </div>
+      )}
 
       <Navbar
         totalClientes={clientes.length}
         onAbrirCadastro={() => {
-          setCadastroForm({ nome: "", cpf: "", telefone: "", cep: "", endereco: "" });
+          setCadastroForm({
+            nome: "",
+            cpf: "",
+            telefone: "",
+            cep: "",
+            endereco: "",
+          });
+
           setMostraCadastro(true);
         }}
         onAbrirClientes={() => setMostraClientes(true)}
@@ -98,15 +179,24 @@ const Loja = () => {
       <Hero />
 
       <section className="produtos-section" id="produtos">
-        <h2 className="secao-titulo">Catálogo demonstrativo</h2>
+
+        <h2 className="secao-titulo">
+          Catálogo demonstrativo
+        </h2>
+
         <p className="secao-descricao">
           Conheça a interface de gerenciamento de produtos.
         </p>
+
         <div className="produtos-grid">
           {produtos.map((produto) => (
-            <ProdutoCard key={produto.id} produto={produto} />
+            <ProdutoCard
+              key={produto.id}
+              produto={produto}
+            />
           ))}
         </div>
+
       </section>
 
       <CadastroCliente
@@ -134,8 +224,12 @@ const Loja = () => {
       />
 
       <footer className="loja-footer">
-        <p>© {new Date().getFullYear()} Havana Lounge | Projeto acadêmico Full Stack</p>
+        <p>
+          © {new Date().getFullYear()} Havana Lounge |
+          Projeto acadêmico Full Stack
+        </p>
       </footer>
+
     </div>
   );
 };
