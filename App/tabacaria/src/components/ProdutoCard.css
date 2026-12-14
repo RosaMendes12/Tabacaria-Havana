@@ -1,6 +1,9 @@
+/* Estrutura do card */
+
 .catalogo-card {
   display: flex;
   flex-direction: column;
+
   min-width: 0;
   height: 100%;
 
@@ -17,31 +20,54 @@
 }
 
 .catalogo-card:hover {
-  transform: translateY(-4px);
+  transform: translateY(-3px);
   border-color: var(--primary-dark);
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+  box-shadow: var(--shadow-md);
 }
 
-/* Área visual */
+
+/* Área da imagem */
 
 .catalogo-card-imagem {
   position: relative;
-  height: 180px;
 
   display: flex;
   align-items: center;
   justify-content: center;
 
+  height: 140px;
+  flex-shrink: 0;
+
   background: linear-gradient(
     145deg,
-    #242424,
-    #161616
+    var(--surface-light),
+    var(--surface)
   );
 
   color: var(--primary);
 
   border-bottom: 1px solid var(--border);
+
+  overflow: hidden;
 }
+
+.catalogo-card-imagem img {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  padding: 8px;
+
+  object-fit: contain;
+
+  transition: transform var(--transition-slow);
+}
+
+.catalogo-card:hover .catalogo-card-imagem img {
+  transform: scale(1.05);
+}
+
 
 /* Conteúdo */
 
@@ -51,37 +77,44 @@
   display: flex;
   flex-direction: column;
 
-  padding: 18px;
+  padding: var(--spacing-3);
 }
 
 .catalogo-card-categoria {
   color: var(--primary);
-  font-size: 10px;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 1.5px;
 
-  margin-bottom: 8px;
+  font-size: 9px;
+  font-weight: var(--font-weight-semibold);
+
+  text-transform: uppercase;
+  letter-spacing: 1px;
+
+  margin-bottom: 5px;
 }
 
 .catalogo-card-conteudo h3 {
   color: var(--text);
-  font-size: 17px;
-  font-weight: 600;
+
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
   line-height: 1.4;
 
-  margin-bottom: 8px;
+  overflow-wrap: anywhere;
+
+  margin-bottom: 6px;
 }
 
 .catalogo-card-descricao {
   flex: 1;
 
   color: var(--text-secondary);
-  font-size: 13px;
-  line-height: 1.6;
 
-  margin-bottom: 20px;
+  font-size: var(--font-size-xs);
+  line-height: 1.5;
+
+  margin-bottom: var(--spacing-3);
 }
+
 
 /* Rodapé */
 
@@ -90,39 +123,57 @@
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: 8px;
 
-  padding-top: 14px;
+  gap: 6px;
+
+  padding-top: var(--spacing-2);
+
   border-top: 1px solid var(--border);
 }
 
 .catalogo-card-preco {
   color: var(--primary-light);
-  font-size: 21px;
-  font-weight: 700;
+
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-bold);
+
+  white-space: nowrap;
 }
 
 .catalogo-card-status {
   color: var(--text-secondary);
-  font-size: 10px;
 
-  padding: 4px 8px;
+  font-size: 9px;
+
+  padding: 4px 6px;
+
   background: var(--surface-light);
-  border-radius: 4px;
+  border-radius: var(--radius-xs);
 }
+
 
 /* Responsividade */
 
 @media (max-width: 600px) {
+
   .catalogo-card-imagem {
-    height: 150px;
+    height: 120px;
   }
 
   .catalogo-card-conteudo {
-    padding: 14px;
+    padding: 10px;
+  }
+
+  .catalogo-card-conteudo h3 {
+    font-size: 13px;
+  }
+
+  .catalogo-card-descricao {
+    font-size: 11px;
   }
 
   .catalogo-card-preco {
-    font-size: 18px;
+    font-size: var(--font-size-md);
   }
+
 }
