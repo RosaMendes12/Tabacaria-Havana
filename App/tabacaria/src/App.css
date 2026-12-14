@@ -1,20 +1,37 @@
-/* Estilos gerais */ 
+/* ==================================================
+   ESTRUTURA PRINCIPAL DA APLICAÇÃO
+================================================== */
+
 .app {
   width: 100%;
   min-height: 100vh;
+
   display: flex;
   flex-direction: column;
 }
 
+
+/* ==================================================
+   CONTAINER PADRÃO
+================================================== */
+
 .container {
   width: 100%;
   max-width: var(--container-width);
+
   margin-inline: auto;
-  padding-inline: 24px;
+  padding-inline: var(--container-padding);
 }
 
+
+/* ==================================================
+   RESPONSIVIDADE
+================================================== */
+
 @media (max-width: 768px) {
+
   .container {
-    padding-inline: 16px;
+    padding-inline: var(--container-padding-mobile);
   }
+
 }
