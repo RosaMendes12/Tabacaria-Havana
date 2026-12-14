@@ -12,6 +12,8 @@ import {
 
 import StatCard from "../../components/admin/StatCard";
 
+import { ROTAS } from "../../routes/rotas";
+
 import "./Dashboard.css";
 
 /* Indicadores demonstrativos */
@@ -82,19 +84,19 @@ const atalhos = [
   {
     titulo: "Gerenciar produtos",
     descricao: "Consultar e atualizar produtos",
-    caminho: "/admin/produtos",
+    caminho: ROTAS.ADMIN_PRODUTOS,
     icone: Package,
   },
   {
     titulo: "Gerenciar clientes",
     descricao: "Consultar e atualizar clientes",
-    caminho: "/admin/clientes",
+    caminho: ROTAS.ADMIN_CLIENTES,
     icone: Users,
   },
   {
     titulo: "Controlar estoque",
     descricao: "Acompanhar quantidades disponíveis",
-    caminho: "/admin/estoque",
+    caminho: ROTAS.ADMIN_ESTOQUE,
     icone: Boxes,
   },
 ];

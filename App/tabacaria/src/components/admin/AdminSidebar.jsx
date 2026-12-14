@@ -1,5 +1,4 @@
 import { NavLink, Link } from "react-router-dom";
-import { ROTAS } from "../../routes/rotas";
 
 import {
   LayoutDashboard,
@@ -9,27 +8,29 @@ import {
   ArrowLeft,
 } from "lucide-react";
 
+import { ROTAS } from "../../routes/rotas";
+
 import "./AdminSidebar.css";
 
 const menuItems = [
   {
     nome: "Dashboard",
-    caminho: "/admin",
+    caminho: ROTAS.ADMIN,
     icone: LayoutDashboard,
   },
   {
     nome: "Produtos",
-    caminho: "/admin/produtos",
+    caminho: ROTAS.ADMIN_PRODUTOS,
     icone: Package,
   },
   {
     nome: "Clientes",
-    caminho: "/admin/clientes",
+    caminho: ROTAS.ADMIN_CLIENTES,
     icone: Users,
   },
   {
     nome: "Estoque",
-    caminho: "/admin/estoque",
+    caminho: ROTAS.ADMIN_ESTOQUE,
     icone: Boxes,
   },
 ];
@@ -66,7 +67,7 @@ function AdminSidebar() {
             <NavLink
               key={item.caminho}
               to={item.caminho}
-              end={item.caminho === "/admin"}
+              end={item.caminho === ROTAS.ADMIN}
               className={({ isActive }) =>
                 `admin-sidebar-link ${
                   isActive ? "ativo" : ""
@@ -84,7 +85,7 @@ function AdminSidebar() {
       <div className="admin-sidebar-footer">
 
         <Link
-          to="/"
+          to={ROTAS.LOJA}
           className="admin-sidebar-link"
         >
           <ArrowLeft size={20} />
