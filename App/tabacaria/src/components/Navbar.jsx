@@ -8,6 +8,7 @@ import {
   Users,
   UserPlus,
   ShieldCheck,
+  ShoppingCart,
 } from "lucide-react";
 
 import { ROTAS } from "../routes/rotas";
@@ -16,6 +17,7 @@ import "./Navbar.css";
 
 function Navbar({
   totalClientes,
+  totalItensCarrinho = 0,
   onAbrirCadastro,
   onAbrirClientes,
 }) {
@@ -38,17 +40,6 @@ function Navbar({
             <small>TABACARIA</small>
           </div>
         </a>
-
-        <button
-          type="button"
-          className="navbar-toggle"
-          aria-label={menuAberto ? "Fechar menu" : "Abrir menu"}
-          aria-expanded={menuAberto}
-          aria-controls="navbar-links"
-          onClick={() => setMenuAberto(!menuAberto)}
-        >
-          {menuAberto ? <X size={24} /> : <Menu size={24} />}
-        </button>
 
         <nav
           id="navbar-links"
@@ -86,7 +77,6 @@ function Navbar({
             Clientes ({totalClientes})
           </button>
 
-          {/* Acesso à área administrativa */}
           <Link
             to={ROTAS.ADMIN}
             className="navbar-admin"
@@ -97,6 +87,37 @@ function Navbar({
           </Link>
 
         </nav>
+
+        <div className="navbar-acoes">
+
+          <div
+            className="navbar-carrinho"
+            role="status"
+            aria-label={`Carrinho demonstrativo: ${totalItensCarrinho} itens`}
+          >
+            <ShoppingCart size={21} aria-hidden="true" />
+
+            <span className="navbar-carrinho-texto">
+              Carrinho
+            </span>
+
+            <span className="navbar-carrinho-contador">
+              {totalItensCarrinho}
+            </span>
+          </div>
+
+          <button
+            type="button"
+            className="navbar-toggle"
+            aria-label={menuAberto ? "Fechar menu" : "Abrir menu"}
+            aria-expanded={menuAberto}
+            aria-controls="navbar-links"
+            onClick={() => setMenuAberto(!menuAberto)}
+          >
+            {menuAberto ? <X size={24} /> : <Menu size={24} />}
+          </button>
+
+        </div>
 
       </div>
     </header>

@@ -1,9 +1,9 @@
 import { useState } from "react";
-import { Package } from "lucide-react";
+import { Package, ShoppingCart } from "lucide-react";
 import { formatMoeda } from "../utils/formatadores";
 import "./ProdutoCard.css";
 
-function ProdutoCard({ produto }) {
+function ProdutoCard({ produto, onAdicionar }) {
   const [imagemComErro, setImagemComErro] = useState(null);
 
   const exibirImagem =
@@ -55,6 +55,16 @@ function ProdutoCard({ produto }) {
           </span>
 
         </div>
+
+        <button
+          type="button"
+          className="btn btn-primary btn-block catalogo-card-adicionar"
+          onClick={() => onAdicionar(produto)}
+          aria-label={`Adicionar ${produto.nome} ao carrinho demonstrativo`}
+        >
+          <ShoppingCart size={16} aria-hidden="true" />
+          Adicionar
+        </button>
 
       </div>
 

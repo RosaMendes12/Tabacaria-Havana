@@ -177,3 +177,36 @@
   }
 
 }
+
+/* Botão de adicionar ao carrinho */
+
+.catalogo-card-adicionar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+  min-height: 36px;
+
+  gap: var(--spacing-2);
+
+  margin-top: var(--spacing-3);
+  padding: 8px 10px;
+
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+
+  border-radius: var(--radius-sm);
+}
+
+.catalogo-card-adicionar svg {
+  flex-shrink: 0;
+}
+
+@media (max-width: 600px) {
+  .catalogo-card-adicionar {
+    min-height: 36px;
+    padding: 8px 6px;
+    font-size: 11px;
+  }
+}

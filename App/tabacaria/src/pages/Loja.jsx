@@ -1,4 +1,3 @@
-
 import { useEffect, useRef, useState } from "react";
 
 import Hero from "../components/Hero";
@@ -14,6 +13,9 @@ import "./Loja.css";
 const Loja = () => {
   const [notificacao, setNotificacao] = useState("");
   const notificacaoTimer = useRef(null);
+
+  // Estado do carrinho demonstrativo
+  const [carrinho, setCarrinho] = useState([]);
 
   const [mostraCadastro, setMostraCadastro] = useState(false);
   const [mostraClientes, setMostraClientes] = useState(false);
@@ -53,6 +55,45 @@ const Loja = () => {
     );
   };
 
+  // Adicionar produto ao carrinho
+  const adicionarAoCarrinho = (produto) => {
+    setCarrinho((carrinhoAtual) => {
+      const produtoExistente = carrinhoAtual.find(
+        (item) => item.id === produto.id
+      );
+
+      if (produtoExistente) {
+        return carrinhoAtual.map((item) =>
+          item.id === produto.id
+            ? {
+                ...item,
+                quantidade: item.quantidade + 1,
+              }
+            : item
+        );
+      }
+
+      return [
+        ...carrinhoAtual,
+        {
+          ...produto,
+          quantidade: 1,
+        },
+      ];
+    });
+
+    mostraNotificacao(
+      `${produto.nome} adicionado ao carrinho!`
+    );
+  };
+
+  // Total de unidades adicionadas ao carrinho
+  const totalItensCarrinho = carrinho.reduce(
+    (total, item) => total + item.quantidade,
+    0
+  );
+
+  // Iniciar edição do cliente
   const iniciarEdicaoCliente = (cliente) => {
     setEditClienteId(cliente.id);
 
@@ -65,6 +106,7 @@ const Loja = () => {
     });
   };
 
+  // Cancelar edição do cliente
   const cancelarEdicaoCliente = () => {
     setEditClienteId(null);
 
@@ -77,6 +119,7 @@ const Loja = () => {
     });
   };
 
+  // Salvar edição do cliente
   const salvarEdicaoCliente = (e) => {
     e.preventDefault();
 
@@ -104,6 +147,7 @@ const Loja = () => {
     mostraNotificacao("Cliente atualizado com sucesso!");
   };
 
+  // Excluir cliente
   const excluirCliente = (id) => {
     setClientes((prevClientes) =>
       prevClientes.filter((cliente) => cliente.id !== id)
@@ -116,6 +160,7 @@ const Loja = () => {
     mostraNotificacao("Cliente excluído com sucesso");
   };
 
+  // Cadastrar cliente
   const handleCadastroSubmit = (e) => {
     e.preventDefault();
 
@@ -154,14 +199,19 @@ const Loja = () => {
   return (
     <div className="loja-container" id="inicio">
 
+      {/* Notificações */}
+
       {notificacao && (
         <div className="notificacao" role="status">
           {notificacao}
         </div>
       )}
 
+      {/* Barra de navegação */}
+
       <Navbar
         totalClientes={clientes.length}
+        totalItensCarrinho={totalItensCarrinho}
         onAbrirCadastro={() => {
           setCadastroForm({
             nome: "",
@@ -176,7 +226,11 @@ const Loja = () => {
         onAbrirClientes={() => setMostraClientes(true)}
       />
 
+      {/* Apresentação da loja */}
+
       <Hero />
+
+      {/* Catálogo de produtos */}
 
       <section className="produtos-section" id="produtos">
 
@@ -193,11 +247,14 @@ const Loja = () => {
             <ProdutoCard
               key={produto.id}
               produto={produto}
+              onAdicionar={adicionarAoCarrinho}
             />
           ))}
         </div>
 
       </section>
+
+      {/* Modal de cadastro de clientes */}
 
       <CadastroCliente
         aberto={mostraCadastro}
@@ -206,6 +263,8 @@ const Loja = () => {
         setFormulario={setCadastroForm}
         onSubmit={handleCadastroSubmit}
       />
+
+      {/* Modal de gerenciamento de clientes */}
 
       <ClientesLista
         aberto={mostraClientes}
@@ -222,6 +281,8 @@ const Loja = () => {
         cancelarEdicaoCliente={cancelarEdicaoCliente}
         excluirCliente={excluirCliente}
       />
+
+      {/* Rodapé */}
 
       <footer className="loja-footer">
         <p>
