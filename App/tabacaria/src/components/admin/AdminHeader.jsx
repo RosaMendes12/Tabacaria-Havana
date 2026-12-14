@@ -1,25 +1,27 @@
 import { useLocation } from "react-router-dom";
 import { UserRound } from "lucide-react";
 
+import { ROTAS } from "../../routes/rotas";
+
 import "./AdminHeader.css";
 
 const paginas = {
-  "/admin": {
+  [ROTAS.ADMIN]: {
     titulo: "Dashboard",
     descricao: "Visão geral do sistema",
   },
 
-  "/admin/produtos": {
+  [ROTAS.ADMIN_PRODUTOS]: {
     titulo: "Produtos",
     descricao: "Gerenciamento de produtos cadastrados",
   },
 
-  "/admin/clientes": {
+  [ROTAS.ADMIN_CLIENTES]: {
     titulo: "Clientes",
     descricao: "Gerenciamento de clientes cadastrados",
   },
 
-  "/admin/estoque": {
+  [ROTAS.ADMIN_ESTOQUE]: {
     titulo: "Estoque",
     descricao: "Acompanhamento e controle de estoque",
   },

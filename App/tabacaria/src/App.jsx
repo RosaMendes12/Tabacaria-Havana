@@ -2,10 +2,10 @@ import {
   BrowserRouter,
   Routes,
   Route,
-  Navigate,
 } from "react-router-dom";
 
 import Loja from "./pages/Loja";
+import NotFound from "./pages/NotFound";
 
 import AdminLayout from "./layouts/AdminLayout";
 
@@ -58,22 +58,12 @@ function App() {
               element={<GerenciarEstoque />}
             />
 
-            {/* Redirecionamento administrativo */}
-            <Route
-              path="*"
-              element={
-                <Navigate to={ROTAS.ADMIN} replace />
-              }
-            />
-
           </Route>
 
-          {/* Redirecionamento geral */}
+          {/* Página de erro 404 */}
           <Route
             path="*"
-            element={
-              <Navigate to={ROTAS.LOJA} replace />
-            }
+            element={<NotFound />}
           />
 
         </Routes>

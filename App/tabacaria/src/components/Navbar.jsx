@@ -1,11 +1,16 @@
 import { useState } from "react";
+import { Link } from "react-router-dom";
+
 import {
   Menu,
   X,
   LayoutGrid,
   Users,
   UserPlus,
+  ShieldCheck,
 } from "lucide-react";
+
+import { ROTAS } from "../routes/rotas";
 
 import "./Navbar.css";
 
@@ -80,6 +85,17 @@ function Navbar({
             <Users size={18} />
             Clientes ({totalClientes})
           </button>
+
+          {/* Acesso à área administrativa */}
+          <Link
+            to={ROTAS.ADMIN}
+            className="navbar-admin"
+            onClick={() => setMenuAberto(false)}
+          >
+            <ShieldCheck size={18} aria-hidden="true" />
+            Área administrativa
+          </Link>
+
         </nav>
 
       </div>

@@ -1,0 +1,186 @@
+.not-found {
+  min-height: 100vh;
+  min-height: 100dvh;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 32px 20px;
+  box-sizing: border-box;
+
+  background: radial-gradient(
+    ellipse at center,
+    #211c12 0%,
+    #0d0d0d 65%
+  );
+
+  color: var(--text);
+}
+
+.nf-container {
+  width: 100%;
+  max-width: 650px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  text-align: center;
+  gap: 20px;
+}
+
+.nf-marca {
+  color: var(--primary-light);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 5px;
+}
+
+.nf-icone {
+  width: 88px;
+  height: 88px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  margin-top: 16px;
+
+  color: var(--primary);
+  background: rgba(201, 162, 39, 0.08);
+
+  border: 1px solid var(--border);
+  border-radius: 50%;
+}
+
+.nf-codigo {
+  color: var(--primary);
+
+  font-size: clamp(80px, 15vw, 140px);
+  font-weight: 800;
+  line-height: 1;
+
+  letter-spacing: 4px;
+}
+
+.nf-container h1 {
+  margin: 0;
+
+  color: var(--text);
+  font-size: 32px;
+  font-weight: 600;
+}
+
+.nf-descricao {
+  max-width: 480px;
+  margin: 0;
+
+  color: var(--text-secondary);
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+/* Botões */
+
+.nf-acoes {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+
+  gap: 14px;
+  margin-top: 12px;
+}
+
+.nf-btn-primario,
+.nf-btn-secundario {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 10px;
+  padding: 14px 22px;
+
+  border: 1px solid var(--primary);
+  border-radius: var(--radius-sm);
+
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+
+  box-sizing: border-box;
+
+  transition: var(--transition);
+}
+
+.nf-btn-primario {
+  background: var(--primary);
+  color: var(--background);
+}
+
+.nf-btn-primario:hover {
+  background: var(--primary-light);
+  border-color: var(--primary-light);
+}
+
+.nf-btn-secundario {
+  background: transparent;
+  color: var(--primary-light);
+}
+
+.nf-btn-secundario:hover {
+  background: rgba(201, 162, 39, 0.12);
+}
+
+.nf-btn-primario:focus-visible,
+.nf-btn-secundario:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 4px;
+}
+
+/* Rodapé */
+
+.nf-rodape {
+  margin-top: 30px;
+
+  color: var(--text-secondary);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+/* Responsividade */
+
+@media (max-width: 600px) {
+  .nf-container {
+    gap: 16px;
+  }
+
+  .nf-container h1 {
+    font-size: 24px;
+  }
+
+  .nf-descricao {
+    font-size: 14px;
+  }
+
+  .nf-marca {
+    font-size: 12px;
+    letter-spacing: 3px;
+  }
+
+  .nf-acoes {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .nf-btn-primario,
+  .nf-btn-secundario {
+    width: 100%;
+  }
+
+  .nf-icone {
+    width: 70px;
+    height: 70px;
+  }
+}
