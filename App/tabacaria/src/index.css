@@ -82,7 +82,178 @@ button:disabled {
 
 
 /* ==================================================
-   ACESSIBILIDADE E NAVEGAÇÃO POR TECLADO
+   BOTÕES COMPARTILHADOS
+================================================== */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: var(--spacing-2);
+
+  min-height: var(--button-height);
+  padding: 10px var(--spacing-4);
+
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-tight);
+
+  white-space: nowrap;
+  text-decoration: none;
+
+  cursor: pointer;
+
+  transition:
+    background-color var(--transition),
+    border-color var(--transition),
+    color var(--transition),
+    box-shadow var(--transition);
+}
+
+.btn svg {
+  flex-shrink: 0;
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+
+/* Botão primário */
+
+.btn-primary {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: var(--text-inverse);
+}
+
+.btn-primary:not(:disabled):hover {
+  background: var(--primary-light);
+  border-color: var(--primary-light);
+  box-shadow: var(--shadow-primary);
+}
+
+
+/* Botão secundário */
+
+.btn-secondary {
+  background: var(--surface);
+  border-color: var(--border-light);
+  color: var(--text);
+}
+
+.btn-secondary:not(:disabled):hover {
+  background: var(--surface-hover);
+  border-color: var(--primary);
+}
+
+
+/* Botão de edição */
+
+.btn-edit {
+  background: var(--primary-soft);
+  border-color: var(--primary-border);
+  color: var(--primary-light);
+}
+
+.btn-edit:not(:disabled):hover {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: var(--text-inverse);
+}
+
+
+/* Botão de exclusão e saída de estoque */
+
+.btn-danger {
+  background: var(--danger-soft);
+  border-color: var(--danger-border);
+  color: var(--danger);
+}
+
+.btn-danger:not(:disabled):hover {
+  background: var(--danger);
+  border-color: var(--danger);
+  color: var(--text-inverse);
+}
+
+
+/* Botão de sucesso e entrada de estoque */
+
+.btn-success {
+  background: var(--success-soft);
+  border-color: var(--success-border);
+  color: var(--success);
+}
+
+.btn-success:not(:disabled):hover {
+  background: var(--success);
+  border-color: var(--success);
+  color: var(--text-inverse);
+}
+
+
+/* Botão transparente */
+
+.btn-ghost {
+  background: transparent;
+  border-color: transparent;
+  color: var(--text-secondary);
+}
+
+.btn-ghost:not(:disabled):hover {
+  background: var(--surface-hover);
+  color: var(--text);
+}
+
+
+/* Botão pequeno */
+
+.btn-sm {
+  min-height: 36px;
+  padding: 8px var(--spacing-3);
+  font-size: var(--font-size-xs);
+}
+
+
+/* Botão com apenas ícone */
+
+.btn-icon {
+  width: var(--button-height);
+  min-height: var(--button-height);
+  padding: 0;
+}
+
+.btn-icon.btn-sm {
+  width: 36px;
+  min-height: 36px;
+}
+
+
+/* Botão com largura total */
+
+.btn-block {
+  width: 100%;
+}
+
+
+/* Grupo de botões */
+
+.btn-group {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--spacing-2);
+}
+
+
+/* ==================================================
+   ACESSIBILIDADE
 ================================================== */
 
 button:focus-visible,

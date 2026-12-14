@@ -264,21 +264,21 @@
 }
 
 /* =========================================
-   PESQUISA E FILTROS DE ESTOQUE
+   PESQUISA E FILTROS DE PRODUTOS
 ========================================= */
 
-.ge-filtros {
+.gp-filtros {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
   gap: 12px;
   padding: 18px 22px;
-  border-bottom: 1px solid #383126;
+  border-bottom: 1px solid var(--border);
 }
 
 /* Pesquisa */
 
-.ge-pesquisa {
+.gp-pesquisa {
   display: flex;
   align-items: center;
   flex: 1;
@@ -286,112 +286,72 @@
   min-height: 44px;
   gap: 10px;
   padding: 0 14px;
-  background: #242424;
-  border: 1px solid #383126;
+  background: var(--surface-light);
+  border: 1px solid var(--border);
   border-radius: 12px;
   transition: 0.25s ease;
 }
 
-.ge-pesquisa svg {
-  color: #C9A227;
+.gp-pesquisa svg {
+  color: var(--primary);
   flex-shrink: 0;
 }
 
-.ge-pesquisa input {
+.gp-pesquisa input {
   width: 100%;
   min-width: 0;
   padding: 12px 0;
   background: transparent;
   border: none;
   outline: none;
-  color: #F5F5F5;
+  color: var(--text);
   font-size: 13px;
 }
 
-.ge-pesquisa input::placeholder {
-  color: #A3A3A3;
+.gp-pesquisa input::placeholder {
+  color: var(--text-secondary);
 }
 
-.ge-pesquisa:focus-within {
-  border-color: #C9A227;
+.gp-pesquisa:focus-within {
+  border-color: var(--primary);
 }
 
 /* Filtro e ordenação */
 
-.ge-filtro-status,
-.ge-ordenacao {
+.gp-ordenacao {
   display: flex;
   align-items: center;
   gap: 10px;
   min-height: 44px;
   padding: 0 12px;
-  background: #242424;
-  border: 1px solid #383126;
+  background: var(--surface-light);
+  border: 1px solid var(--border);
   border-radius: 12px;
   transition: 0.25s ease;
 }
 
-.ge-filtro-status svg,
-.ge-ordenacao svg {
-  color: #C9A227;
+.gp-ordenacao svg {
+  color: var(--primary);
   flex-shrink: 0;
 }
 
-.ge-filtro-status select,
-.ge-ordenacao select {
+.gp-ordenacao select {
   padding: 12px 4px;
   background: transparent;
   border: none;
   outline: none;
-  color: #F5F5F5;
+  color: var(--text);
   font-size: 13px;
   cursor: pointer;
 }
 
-.ge-filtro-status select option,
-.ge-ordenacao select option {
-  background: #191919;
-  color: #F5F5F5;
+.gp-ordenacao select option {
+  background: var(--surface);
+  color: var(--text);
 }
 
-.ge-filtro-status:focus-within,
-.ge-ordenacao:focus-within {
-  border-color: #C9A227;
-}
-
-/* Botão limpar filtros */
-
-.ge-limpar-filtros {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  min-height: 44px;
-  padding: 10px 14px;
-  background: transparent;
-  color: #A3A3A3;
-  border: 1px solid #383126;
-  border-radius: 12px;
-  font-size: 12px;
-  font-weight: 500;
-  cursor: pointer;
-  transition: 0.25s ease;
-}
-
-.ge-limpar-filtros:hover:not(:disabled) {
-  color: #E8D5A8;
-  border-color: #C9A227;
-  background: rgba(201, 162, 39, 0.08);
-}
-
-.ge-limpar-filtros:disabled {
-  opacity: 0.4;
-  cursor: not-allowed;
-}
-
-.ge-limpar-filtros:focus-visible {
-  outline: 2px solid #C9A227;
-  outline-offset: 2px;
+.gp-ordenacao:focus-within {
+  border-color: var(--primary);
 }
 
 /* =========================================
@@ -399,43 +359,84 @@
 ========================================= */
 
 @media (max-width: 1100px) {
-  .ge-pesquisa {
+  .gp-pesquisa {
     flex-basis: 100%;
   }
 }
 
 @media (max-width: 768px) {
-  .ge-filtros {
+  .gp-filtros {
     padding: 16px;
   }
 
-  .ge-pesquisa {
+  .gp-pesquisa {
     min-width: 0;
   }
 
-  .ge-filtro-status,
-  .ge-ordenacao {
+  .gp-filtro-status,
+  .gp-ordenacao {
     flex: 1;
     min-width: 0;
   }
 
-  .ge-filtro-status select,
-  .ge-ordenacao select {
+  .gp-filtro-status select,
+  .gp-ordenacao select {
     width: 100%;
     min-width: 0;
   }
 }
 
 @media (max-width: 480px) {
-  .ge-filtros {
+  .gp-filtros {
     flex-direction: column;
     align-items: stretch;
   }
 
-  .ge-pesquisa,
-  .ge-filtro-status,
-  .ge-ordenacao,
-  .ge-limpar-filtros {
+  .gp-pesquisa,
+  .gp-filtro-status,
+  .gp-ordenacao,
+  .gp-limpar-filtros {
     width: 100%;
+  }
+}
+
+/* Alinhamento das ações e notificações */
+.gp-apresentacao-acoes,
+.gp-acoes {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--spacing-2);
+}
+
+.gp-notificacao {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-3);
+  padding: var(--spacing-3) var(--spacing-4);
+  background: var(--success-soft);
+  border: 1px solid var(--success-border);
+  border-radius: var(--radius-md);
+  color: var(--success);
+}
+
+.gp-notificacao .btn {
+  flex-shrink: 0;
+  color: var(--success);
+}
+
+.gp-pesquisa:focus-within,
+.gp-ordenacao:focus-within {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+@media (max-width: 480px) {
+  .gp-apresentacao-acoes {
+    width: 100%;
+  }
+  .gp-apresentacao-acoes .btn {
+    flex: 1;
   }
 }

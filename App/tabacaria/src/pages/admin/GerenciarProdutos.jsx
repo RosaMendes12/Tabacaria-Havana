@@ -249,6 +249,7 @@ function GerenciarProdutos() {
 
           <button
             type="button"
+            className="btn btn-ghost btn-icon btn-sm"
             aria-label="Fechar notificação"
             onClick={() => setNotificacao("")}
           >
@@ -284,7 +285,7 @@ function GerenciarProdutos() {
 
           <button
             type="button"
-            className="gp-btn-novo"
+            className="btn btn-primary"
             onClick={abrirCadastro}
           >
 
@@ -417,7 +418,7 @@ function GerenciarProdutos() {
 
           <button
             type="button"
-            className="gp-limpar-filtros"
+            className="btn btn-secondary gp-limpar-filtros"
             onClick={limparFiltros}
             disabled={
               pesquisa === "" && ordenacao === "padrao"
@@ -539,7 +540,7 @@ function GerenciarProdutos() {
                       <div className="gp-acoes">
                         <button
                           type="button"
-                          className="gp-btn-editar"
+                          className="btn btn-edit btn-sm"
                           onClick={() => abrirEdicao(produto)}
                           aria-label={`Editar ${produto.nome}`}
                           title="Editar produto"
@@ -549,7 +550,7 @@ function GerenciarProdutos() {
                         </button>
                         <button
                           type="button"
-                          className="gp-btn-excluir"
+                          className="btn btn-danger btn-sm"
                           onClick={() => abrirExclusao(produto)}
                           aria-label={`Excluir ${produto.nome}`}
                           title="Excluir produto"
