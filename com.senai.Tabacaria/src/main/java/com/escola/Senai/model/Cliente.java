@@ -57,7 +57,7 @@ public class Cliente {
         max = 250,
         message = "O endereço deve conter até 250 caracteres."
     )
-    @Column(nullable = false, length = 500)
+    @Column(nullable = false, length = 250)
     private String endereco;
 
     @NotBlank(message = "O status é obrigatório.")
@@ -66,5 +66,5 @@ public class Cliente {
         message = "O status deve ser Ativo ou Inativo."
     )
     @Column(nullable = false, length = 10)
-    private String status = "Ativo";
+    private String status;
 }

@@ -1,5 +1,7 @@
 package com.escola.Senai.controller;
 
+import com.escola.Senai.dto.ClienteCadastroDTO;
+import com.escola.Senai.dto.ClienteAtualizacaoDTO;
 import com.escola.Senai.model.Cliente;
 import com.escola.Senai.repository.ClienteRepository;
 
@@ -54,9 +56,17 @@ public class ClienteController {
 
     @PostMapping
     public ResponseEntity<Cliente> cadastrar(
-            @Valid @RequestBody Cliente cliente) {
+            @Valid @RequestBody ClienteCadastroDTO dto) {
 
-        cliente.setId(null);
+        Cliente cliente = new Cliente();
+
+        cliente.setNome(dto.getNome());
+        cliente.setCpf(dto.getCpf());
+        cliente.setTelefone(dto.getTelefone());
+        cliente.setCep(dto.getCep());
+        cliente.setEndereco(dto.getEndereco());
+
+        // Todo novo cliente inicia como Ativo.
         cliente.setStatus("Ativo");
 
         Cliente clienteSalvo =
@@ -74,28 +84,28 @@ public class ClienteController {
     @PutMapping("/{id}")
     public ResponseEntity<Cliente> atualizar(
             @PathVariable Long id,
-            @Valid @RequestBody Cliente clienteAtualizado) {
+            @Valid @RequestBody ClienteAtualizacaoDTO dto) {
 
         return clienteRepository.findById(id)
                 .map(clienteExistente -> {
 
                     clienteExistente.setNome(
-                            clienteAtualizado.getNome());
+                            dto.getNome());
 
                     clienteExistente.setCpf(
-                            clienteAtualizado.getCpf());
+                            dto.getCpf());
 
                     clienteExistente.setTelefone(
-                            clienteAtualizado.getTelefone());
+                            dto.getTelefone());
 
                     clienteExistente.setCep(
-                            clienteAtualizado.getCep());
+                            dto.getCep());
 
                     clienteExistente.setEndereco(
-                            clienteAtualizado.getEndereco());
+                            dto.getEndereco());
 
                     clienteExistente.setStatus(
-                            clienteAtualizado.getStatus());
+                            dto.getStatus());
 
                     Cliente clienteSalvo =
                             clienteRepository.save(clienteExistente);
