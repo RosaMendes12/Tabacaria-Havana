@@ -3,7 +3,10 @@ package com.escola.Senai.controller;
 import com.escola.Senai.model.Cliente;
 import com.escola.Senai.repository.ClienteRepository;
 
+import jakarta.validation.Valid;
+
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -50,10 +53,18 @@ public class ClienteController {
     // =========================================
 
     @PostMapping
-    public Cliente cadastrar(
-            @RequestBody Cliente cliente) {
+    public ResponseEntity<Cliente> cadastrar(
+            @Valid @RequestBody Cliente cliente) {
 
-        return clienteRepository.save(cliente);
+        cliente.setId(null);
+        cliente.setStatus("Ativo");
+
+        Cliente clienteSalvo =
+                clienteRepository.save(cliente);
+
+        return ResponseEntity
+                .status(HttpStatus.CREATED)
+                .body(clienteSalvo);
     }
 
     // =========================================
@@ -63,7 +74,7 @@ public class ClienteController {
     @PutMapping("/{id}")
     public ResponseEntity<Cliente> atualizar(
             @PathVariable Long id,
-            @RequestBody Cliente clienteAtualizado) {
+            @Valid @RequestBody Cliente clienteAtualizado) {
 
         return clienteRepository.findById(id)
                 .map(clienteExistente -> {
@@ -82,6 +93,9 @@ public class ClienteController {
 
                     clienteExistente.setEndereco(
                             clienteAtualizado.getEndereco());
+
+                    clienteExistente.setStatus(
+                            clienteAtualizado.getStatus());
 
                     Cliente clienteSalvo =
                             clienteRepository.save(clienteExistente);
