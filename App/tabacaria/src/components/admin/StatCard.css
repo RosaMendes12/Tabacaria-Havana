@@ -1,138 +1,238 @@
-/* Estrutura do card */
+/* ========================================
+   ESTRUTURA DO CARD
+======================================== */
 
 .stat-card {
-  --stat-color: #c9a227;
-  --stat-background: rgba(201, 162, 39, 0.12);
+  --stat-color: var(--primary);
+  --stat-background: var(--primary-soft);
 
+  position: relative;
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: var(--spacing-3);
+
+  width: 100%;
   min-width: 0;
-  padding: 22px;
+  height: 100%;
+
+  padding: var(--spacing-5);
+
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
-  transition: var(--transition);
+
+  overflow: hidden;
+
+  transition:
+    transform var(--transition),
+    border-color var(--transition),
+    box-shadow var(--transition);
 }
 
-/* Efeito ao passar o mouse */
+/* ========================================
+   EFEITO HOVER
+======================================== */
 
 .stat-card:hover {
   transform: translateY(-3px);
   border-color: var(--stat-color);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+  box-shadow: var(--shadow-md);
 }
 
-/* Cabeçalho */
+/* ========================================
+   CABEÇALHO
+======================================== */
 
 .stat-card-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: var(--spacing-3);
 }
 
-/* Título */
+/* ========================================
+   TÍTULO
+======================================== */
 
 .stat-card-titulo {
+  min-width: 0;
+
   color: var(--text-secondary);
-  font-size: 13px;
-  font-weight: 500;
+
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--line-height-normal);
+
+  overflow-wrap: anywhere;
 }
 
-/* Ícone */
+/* ========================================
+   ÍCONE
+======================================== */
 
 .stat-card-icone {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 48px;
-  height: 48px;
+
+  width: 44px;
+  height: 44px;
+
   flex-shrink: 0;
+
   color: var(--stat-color);
   background: var(--stat-background);
+
   border-radius: var(--radius-md);
 }
 
-/* Valor do indicador */
+/* ========================================
+   VALOR DO INDICADOR
+======================================== */
 
 .stat-card-valor {
-  color: var(--text);
-  font-size: 32px;
-  font-weight: 700;
-  line-height: 1.2;
+  color: var(--stat-color);
+
+  font-size: var(--font-size-4xl);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-tight);
+
   font-variant-numeric: tabular-nums;
+
   overflow-wrap: anywhere;
 }
 
-/* Descrição */
+/* ========================================
+   DESCRIÇÃO
+======================================== */
 
 .stat-card-descricao {
+  flex: 1;
+
   color: var(--text-secondary);
-  font-size: 12px;
-  line-height: 1.5;
+
+  font-size: var(--font-size-xs);
+  line-height: var(--line-height-normal);
+
   margin: 0;
+
+  overflow-wrap: anywhere;
 }
 
-/* Variação dourada */
+/* ========================================
+   DETALHE VISUAL
+======================================== */
+
+.stat-card-detalhe {
+  width: 100%;
+  height: 3px;
+
+  margin-top: auto;
+
+  background: var(--stat-color);
+
+  border-radius: var(--radius-full);
+
+  opacity: 0.8;
+}
+
+/* ========================================
+   VARIAÇÕES DE CORES
+======================================== */
+
+/* Dourado */
 
 .stat-card-gold {
-  --stat-color: #c9a227;
-  --stat-background: rgba(201, 162, 39, 0.12);
+  --stat-color: var(--primary);
+  --stat-background: var(--primary-soft);
 }
 
-/* Variação azul */
+/* Azul */
 
 .stat-card-blue {
-  --stat-color: #60a5fa;
-  --stat-background: rgba(96, 165, 250, 0.12);
+  --stat-color: var(--info);
+  --stat-background: var(--info-soft);
 }
 
-/* Variação verde */
+/* Verde */
 
 .stat-card-green {
-  --stat-color: #22c55e;
-  --stat-background: rgba(34, 197, 94, 0.12);
+  --stat-color: var(--success);
+  --stat-background: var(--success-soft);
 }
 
-/* Variação de alerta */
+/* Amarelo / alerta */
 
 .stat-card-warning {
-  --stat-color: #f59e0b;
-  --stat-background: rgba(245, 158, 11, 0.12);
+  --stat-color: var(--warning);
+  --stat-background: var(--warning-soft);
 }
 
-/* Responsividade */
+/* Vermelho / perigo */
+
+.stat-card-danger {
+  --stat-color: var(--danger);
+  --stat-background: var(--danger-soft);
+}
+
+/* ========================================
+   RESPONSIVIDADE
+======================================== */
+
+@media (max-width: 1200px) {
+  .stat-card {
+    padding: var(--spacing-4);
+  }
+}
 
 @media (max-width: 768px) {
   .stat-card {
-    padding: 18px;
-    gap: 12px;
+    padding: var(--spacing-4);
+    gap: var(--spacing-3);
   }
 
   .stat-card-valor {
-    font-size: 28px;
+    font-size: var(--font-size-3xl);
   }
 
   .stat-card-icone {
     width: 40px;
     height: 40px;
   }
+
+  .stat-card-icone svg {
+    width: 21px;
+    height: 21px;
+  }
 }
 
 @media (max-width: 480px) {
   .stat-card {
-    padding: 14px;
-  }
-
-  .stat-card-valor {
-    font-size: 24px;
+    padding: var(--spacing-3);
   }
 
   .stat-card-titulo {
-    font-size: 12px;
+    font-size: var(--font-size-xs);
+  }
+
+  .stat-card-valor {
+    font-size: var(--font-size-2xl);
+  }
+
+  .stat-card-icone {
+    width: 36px;
+    height: 36px;
+  }
+
+  .stat-card-icone svg {
+    width: 19px;
+    height: 19px;
   }
 }
+
+/* ========================================
+   ACESSIBILIDADE
+======================================== */
 
 @media (prefers-reduced-motion: reduce) {
   .stat-card {
