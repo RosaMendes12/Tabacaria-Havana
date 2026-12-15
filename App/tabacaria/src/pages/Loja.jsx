@@ -5,8 +5,14 @@ import Navbar from "../components/Navbar";
 import ProdutoCard from "../components/ProdutoCard";
 import CadastroCliente from "../components/CadastroCliente";
 import ClientesLista from "../components/ClientesLista";
+import Carrinho from "../components/Carrinho";
 
 import produtos from "../data/produtos";
+
+import {
+  carregarCarrinho,
+  salvarCarrinho,
+} from "../utils/carrinhoStorage";
 
 import "./Loja.css";
 
@@ -14,9 +20,14 @@ const Loja = () => {
   const [notificacao, setNotificacao] = useState("");
   const notificacaoTimer = useRef(null);
 
-  // Estado do carrinho demonstrativo
-  const [carrinho, setCarrinho] = useState([]);
+  // Estados do carrinho demonstrativo
+  const [carrinho, setCarrinho] = useState(
+    () => carregarCarrinho(produtos)
+  );
 
+  const [mostraCarrinho, setMostraCarrinho] = useState(false);
+
+  // Estados dos modais de clientes
   const [mostraCadastro, setMostraCadastro] = useState(false);
   const [mostraClientes, setMostraClientes] = useState(false);
 
@@ -40,10 +51,21 @@ const Loja = () => {
     endereco: "",
   });
 
+  // Limpar temporizador das notificações
   useEffect(() => {
     return () => clearTimeout(notificacaoTimer.current);
   }, []);
 
+  // ========================================
+  // PERSISTÊNCIA DO CARRINHO
+  // ========================================
+
+  // Salvar automaticamente quando o carrinho mudar
+  useEffect(() => {
+    salvarCarrinho(carrinho);
+  }, [carrinho]);
+
+  // Notificações
   const mostraNotificacao = (mensagem) => {
     setNotificacao(mensagem);
 
@@ -55,7 +77,11 @@ const Loja = () => {
     );
   };
 
-  // Adicionar produto ao carrinho
+  // ========================================
+  // CARRINHO DEMONSTRATIVO
+  // ========================================
+
+  // Adicionar produto
   const adicionarAoCarrinho = (produto) => {
     setCarrinho((carrinhoAtual) => {
       const produtoExistente = carrinhoAtual.find(
@@ -87,11 +113,62 @@ const Loja = () => {
     );
   };
 
-  // Total de unidades adicionadas ao carrinho
+  // Aumentar quantidade
+  const aumentarQuantidade = (id) => {
+    setCarrinho((carrinhoAtual) =>
+      carrinhoAtual.map((item) =>
+        item.id === id
+          ? {
+              ...item,
+              quantidade: item.quantidade + 1,
+            }
+          : item
+      )
+    );
+  };
+
+  // Diminuir quantidade
+  const diminuirQuantidade = (id) => {
+    setCarrinho((carrinhoAtual) =>
+      carrinhoAtual.map((item) =>
+        item.id === id
+          ? {
+              ...item,
+              quantidade: Math.max(
+                1,
+                item.quantidade - 1
+              ),
+            }
+          : item
+      )
+    );
+  };
+
+  // Remover produto
+  const removerDoCarrinho = (id) => {
+    setCarrinho((carrinhoAtual) =>
+      carrinhoAtual.filter((item) => item.id !== id)
+    );
+
+    mostraNotificacao("Produto removido do carrinho!");
+  };
+
+  // Limpar carrinho
+  const limparCarrinho = () => {
+    setCarrinho([]);
+
+    mostraNotificacao("Carrinho esvaziado!");
+  };
+
+  // Total de unidades adicionadas
   const totalItensCarrinho = carrinho.reduce(
     (total, item) => total + item.quantidade,
     0
   );
+
+  // ========================================
+  // GERENCIAMENTO DE CLIENTES
+  // ========================================
 
   // Iniciar edição do cliente
   const iniciarEdicaoCliente = (cliente) => {
@@ -196,6 +273,10 @@ const Loja = () => {
     setMostraCadastro(false);
   };
 
+  // ========================================
+  // INTERFACE
+  // ========================================
+
   return (
     <div className="loja-container" id="inicio">
 
@@ -212,6 +293,7 @@ const Loja = () => {
       <Navbar
         totalClientes={clientes.length}
         totalItensCarrinho={totalItensCarrinho}
+        onAbrirCarrinho={() => setMostraCarrinho(true)}
         onAbrirCadastro={() => {
           setCadastroForm({
             nome: "",
@@ -253,6 +335,18 @@ const Loja = () => {
         </div>
 
       </section>
+
+      {/* Modal do carrinho */}
+
+      <Carrinho
+        aberto={mostraCarrinho}
+        onClose={() => setMostraCarrinho(false)}
+        itens={carrinho}
+        onAumentar={aumentarQuantidade}
+        onDiminuir={diminuirQuantidade}
+        onRemover={removerDoCarrinho}
+        onLimpar={limparCarrinho}
+      />
 
       {/* Modal de cadastro de clientes */}
 

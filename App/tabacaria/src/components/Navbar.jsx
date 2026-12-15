@@ -20,6 +20,7 @@ function Navbar({
   totalItensCarrinho = 0,
   onAbrirCadastro,
   onAbrirClientes,
+  onAbrirCarrinho,
 }) {
   const [menuAberto, setMenuAberto] = useState(false);
 
@@ -90,10 +91,13 @@ function Navbar({
 
         <div className="navbar-acoes">
 
-          <div
+          <button
+            type="button"
             className="navbar-carrinho"
-            role="status"
-            aria-label={`Carrinho demonstrativo: ${totalItensCarrinho} itens`}
+            onClick={() => executarAcao(onAbrirCarrinho)}
+            aria-label={`Abrir carrinho demonstrativo: ${totalItensCarrinho} itens`}
+            aria-haspopup="dialog"
+            title="Abrir carrinho"
           >
             <ShoppingCart size={21} aria-hidden="true" />
 
@@ -104,7 +108,7 @@ function Navbar({
             <span className="navbar-carrinho-contador">
               {totalItensCarrinho}
             </span>
-          </div>
+          </button>
 
           <button
             type="button"
